@@ -10,9 +10,9 @@ function build_asm {
 }
 
 function build_c {
-         param ([string] $c_file_name)
-         if (Test-Path $c_file_name) {
-            gcc "$c_file_name.c" -o "$c_file_name.c.exe"
+         param ([string] $c_file)
+         if (Test-Path $c_file) {
+            gcc $c_file -o  ($c_file + ".exe")
          } else {
            Write-Warning "$c_file_name.c doesn't exists"
          }
@@ -26,7 +26,7 @@ foreach ($file in Get-ChildItem) {
     }
 
     if ($ext -eq ".c") {
-        build_c $file.BaseName
+        build_c $file
     }
     elseif ($ext -eq ".asm") {
         build_asm $file
