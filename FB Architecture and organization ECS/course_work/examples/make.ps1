@@ -1,3 +1,7 @@
+param(
+[switch] $Clear
+)
+
 function build_asm {
          param([System.IO.FileInfo] $asm_file)
          if (Test-Path $asm_file) {
@@ -17,6 +21,12 @@ function build_c {
            Write-Warning "$c_file_name.c doesn't exists"
          }
 }
+
+if ($Clear) {
+    del *.exe, *.obj
+    return
+}
+
 
 foreach ($file in Get-ChildItem) {
     Write-Host "File: $file"
