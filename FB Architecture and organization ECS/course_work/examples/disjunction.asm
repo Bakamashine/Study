@@ -4,8 +4,8 @@ extern printf
 extern ExitProcess
 
 section .data
-    fmt     db  "Logic results: \n", 10, 0      ; 10 = LF
-    fmt_val db "%d\n", 2, 0
+    fmt     db  "Logic results:", 10, 0      ; 10 = LF
+    fmt_val db "%d", 10, 0
 
 section .text
     global main

@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 int main(void) {
-    // Булева алгебра
+    // Boolean logic
 
     printf("Logic results:\n");
     printf("0||0: %d\n", 0||0);
@@ -10,7 +10,7 @@ int main(void) {
     printf("1||0: %d\n", 1||0);
     printf("1||1: %d\n", 1||1);
 
-    // Логическое сложение
+    // Boolean math
 
     /*
       000 | 000 = 000
