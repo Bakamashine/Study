@@ -59,6 +59,11 @@ main:
     call    _cmp
 
     ;; 0||1
+
+    ;; 000
+    ;; 001
+    ;; ---
+    ;; 001 -> true
     mov    al, 0
     mov    bl, 1
     lea    rsi, [msg_1]
@@ -80,8 +85,6 @@ main:
     lea     rcx, [fmt_math]
     xor     eax, eax
     call    printf
-
-
 
     ;; 0 || 0      -> 0+0=0
     mov     al, 0x00
