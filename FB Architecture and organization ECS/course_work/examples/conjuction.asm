@@ -112,3 +112,4 @@ main:
 
         xor ecx, ecx
         call ExitProcess
+        add rsp, 40

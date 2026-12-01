@@ -127,3 +127,4 @@ main:
         xor eax, eax
         xor ecx, ecx                   ; exit code 0
         call ExitProcess
+        add rsp, 40
