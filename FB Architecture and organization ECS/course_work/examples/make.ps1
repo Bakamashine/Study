@@ -1,12 +1,20 @@
 param(
-[switch] $Clear
+[switch] $Clear,
+[switch] $BDebug
 )
 
 function build_asm {
          param([System.IO.FileInfo] $asm_file)
+         
          if (Test-Path $asm_file) {
+             if (-not $BDebug) {
             nasm -f win64 $asm_file  -o asm.obj
             gcc asm.obj -o ($asm_file.ToString() + ".exe")
+             }
+             else {
+            nasm -g -f win64 $asm_file  -o asm.obj
+            gcc -g asm.obj -o ($asm_file.ToString() + ".exe")
+             }
             del asm.obj
          } else {
            Write-Warning "$asm_file_name.asm doesn't exists"
@@ -16,7 +24,12 @@ function build_asm {
 function build_c {
          param ([string] $c_file)
          if (Test-Path $c_file) {
-            gcc $c_file -o  ($c_file + ".exe")
+             if ($BDebug) {
+            gcc $c_file -o  ($c_file + ".exe") 
+            } else {
+            
+            gcc -g $c_file -o  ($c_file + ".exe") 
+}
          } else {
            Write-Warning "$c_file_name.c doesn't exists"
          }
