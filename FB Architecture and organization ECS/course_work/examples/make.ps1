@@ -41,7 +41,18 @@ if ($Clear) {
 }
 
 
+$allowed_ext = @(".asm", ".c")
 foreach ($file in Get-ChildItem) {
+    $st = 1
+    foreach ($ext in $allowed_ext) {
+        if ($file.Extension -eq $ext) {
+            $st = 0;
+            break
+        }
+    }
+    if ($st) {
+        continue
+    }
     Write-Host "File: $file"
     $ext = $file.Extension
     if ($ext -eq ".ps1") {

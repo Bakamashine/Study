@@ -39,6 +39,9 @@
 % Инверсия
 % https://ru.wikipedia.org/wiki/%D0%9E%D1%82%D1%80%D0%B8%D1%86%D0%B0%D0%BD%D0%B8%D0%B5
 
+% Эквиваленция
+% https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D0%B2%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%86%D0%B8%D1%8F
+
 \usepackage{minted}
 
 \newcommand{\code}[2]{\inputminted[fontsize=\small, frame=leftline]{#1}{#2}}
@@ -67,7 +70,7 @@ n-арными (имеющими множество операндов). Зап�
 или постфиксной (знак стоит после операндов).
 
 Все примеры которые представлены ниже, будут представлены на языке С
-(gcc) и Ассемблере (NASM)
+(gcc) и Ассемблере (NASM Win64)
 \textbf{Дизъюнкция (OR) (Логическое сложение)} — логическое
 \textbf{ИЛИ}. Для обозначения дизъюнкции часто используют такие
 символы: $\lor$, ||, |, OR. Результат будет равен 0, если все значения равны 0.
@@ -124,13 +127,13 @@ n-арными (имеющими множество операндов). Зап�
 Пример на языке С:
 \code{c}{examples/conjuction.c}
 \newpage
-Пример на ASM (NASM Win64):
+Пример на ASM:
 \code{nasm}{examples/conjuction.asm}
 
 % Унарная операция совершается над одним операндом и возвращает значение
 \textbf{Отрицание (Инверсия)} - унарная операция над операндом,
 результатом которого будет инвертирование значение. Обычно
-обозначается как $\lnot A$
+обозначается как \lnot A
 \begin{table}[ht]
   \centering
   \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
@@ -149,8 +152,38 @@ n-арными (имеющими множество операндов). Зап�
 Пример на языке С:
 \code{c}{examples/reverse.c}
 \newpage
-Пример на ASM (NASM Win64)
+Пример на ASM:
 \code{nasm}{examples/reverse.asm}
+
+\textbf{Эквиваленкция} - это логическое выражение, которое является
+истинным тогда,
+когда оба простых логических выражения имеют одинаковую истинность. Обычно
+выделяют таким символом: $\leftrightarrow$ ($A \leftrightarrow B$)
+
+\begin{table}[ht]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \multicolumn{3}{|c|}{\textbf{Таблица истинности}} \\
+    \hline
+    \(a\) & \(b\) & \(a \leftrightarrow b\) \\
+    \hline
+    0 & 0 & 1 \\
+    \hline
+    1 & 0 & 0 \\
+    \hline
+    0 & 1 & 0 \\
+    \hline
+    1 & 1 & 1 \\
+    \hline
+  \end{tabularx}
+\end{table}
+\newpage
+Пример на языке С:
+\code{c}{examples/equality.c}
+\newpage
+Пример на ASM:
+\code{nasm}{examples/equality.asm}
 
 \textbf{Импликация (IMP)} — это функция двух переменных (они же
 операнды операции или же аргументы функции). Неважно, какие значения подаются на
