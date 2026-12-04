@@ -1,3 +1,4 @@
+; reverse.asm
         default rel
         extern printf
         extern ExitProcess
@@ -24,7 +25,6 @@ _cmp:
         mov rdx, rdi
         movzx r8d, al
         call printf
-        xor eax, eax
         add rsp, 40
         ret
 reverse:
@@ -35,7 +35,6 @@ reverse:
         mov rdx, rdi
         movsx r8d, al
         call printf
-        xor eax, eax
 
         add rsp, 40
         ret

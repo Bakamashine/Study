@@ -1,3 +1,4 @@
+; conjuction.asm
         default rel
 
         extern printf
@@ -37,7 +38,6 @@ conj:
         mov r8d, eax
         mov rdx, rsi
         lea rcx, [fmt_val]
-        xor eax, eax
         call printf
         add rsp, 40
         ret
@@ -48,7 +48,6 @@ _cmp:
         mov rdx, rsi
         lea rcx, [fmt_val]
         movzx r8d, al
-        xor eax, eax
         call printf
         add rsp, 40
         ret
@@ -56,7 +55,6 @@ main:
         sub rsp, 40
 ; Boolean logic
         lea rcx, [fmt_logic]
-        xor eax, eax
         call printf
 
 ; 0&&0

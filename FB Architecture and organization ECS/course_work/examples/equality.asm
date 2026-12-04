@@ -1,3 +1,4 @@
+; equality.asm
         default rel
         extern ExitProcess
         extern printf
@@ -24,7 +25,6 @@ _cmp:
         mov rdx, rdi
         movzx r8d, al
         call printf
-        xor eax, eax
         add rsp, 40
         ret
 main:

@@ -1,3 +1,4 @@
+; disjunction.asm
         default rel
 
         extern printf
@@ -34,7 +35,6 @@ disj:
         movzx r8d, al
         mov rdx, rsi
         lea rcx, [fmt_val]
-        xor eax, eax
         call printf
         add rsp, 40
 
@@ -50,7 +50,6 @@ _cmp:
         movzx r8d, al
         mov rdx, rsi
         lea rcx, [fmt_val]
-        xor eax, eax
         call printf
         add rsp, 40
         ret
@@ -59,7 +58,6 @@ main:
 
 ; ; Boolean logic
         lea rcx, [fmt_logic]
-        xor eax, eax
         call printf
 
 ; ; 0||0
@@ -93,7 +91,6 @@ main:
 
 ; ; Boolean math
         lea rcx, [fmt_math]
-        xor eax, eax
         call printf
 
 ; ; 0 || 0      -> 0+0=0
@@ -124,7 +121,6 @@ main:
         lea rsi, [_msg_2]
         call disj
 
-        xor eax, eax
         xor ecx, ecx                   ; exit code 0
         call ExitProcess
         add rsp, 40
