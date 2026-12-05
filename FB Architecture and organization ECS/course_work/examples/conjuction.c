@@ -7,7 +7,7 @@ int main(void) {
   printf("0&&1: %d\n", 0 && 1);
   printf("1&&0: %d\n", 1 && 0);
   printf("1&&1: %d\n", 1 && 1);
-
+	
   // Boolean math
   printf("0&0: %d\n", (int)(0x00 & 0x00));
 

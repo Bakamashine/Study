@@ -43,8 +43,6 @@ disj:
 _cmp:
         sub rsp, 40
         or al, bl
-; ; if previous expression is false,
-; ; then the 'al' reg will contain zero (or 1, if it is true)
         setnz al
 
         movzx r8d, al
@@ -56,66 +54,66 @@ _cmp:
 main:
         sub rsp, 40
 
-; ; Boolean logic
+ ; Boolean logic
         lea rcx, [fmt_logic]
         call printf
 
-; ; 0||0
+ ; 0||0
         mov al, 0
         mov bl, 0
         lea rsi, [msg_0]
         call _cmp
 
-; ; 0||1
+ ; 0||1
 
-; ; 000
-; ; 001
-; ; ---
-; ; 001 -> true
+ ; 000
+ ; 001
+ ; ---
+ ; 001 -> true
         mov al, 0
         mov bl, 1
         lea rsi, [msg_1]
         call _cmp
 
-; ; 1||0
+ ; 1||0
         mov al, 1
         mov bl, 0
         lea rsi, [msg_2]
         call _cmp
 
-; ; 1||1
+ ; 1||1
         mov al, 1
         mov bl, 0
         lea rsi, [msg_3]
         call _cmp
 
-; ; Boolean math
-        lea rcx, [fmt_math]
-        call printf
+ ; Boolean math
+       lea rcx, [fmt_math]
+       call printf
 
-; ; 0 || 0      -> 0+0=0
+ ; 0 || 0      -> 0+0=0
         mov al, 0x00
         mov bl, 0x00
         lea rsi, [_msg_0]
         call disj
 
-; ; 0x01 || 0x02  -> 2+3=5
+ ; 0x01 || 0x02  -> 2+3=5
 
-; ;  001 -> 1
-; ;  010 -> 2
-; ;  ---
-; ;  011 -> 3
+ ;  001 -> 1
+ ;  010 -> 2
+ ;  ---
+ ;  011 -> 3
         mov al, 0x01
         mov bl, 0x02
         lea rsi, [_msg_1]
         call disj
 
-; ; 0x22 || 0x10 -> 16+34=50
+ ; 0x22 || 0x10 -> 16+34=50
 
-; ; 010000   // -> 16
-; ; 100010   // -> 34
-; ; ------
-; ; 110010   // -> 50
+ ; 010000   // -> 16
+ ; 100010   // -> 34
+ ; ------
+ ; 110010   // -> 50
         mov al, 0x22
         mov bl, 0x10
         lea rsi, [_msg_2]
