@@ -17,7 +17,7 @@ function build_asm {
              }
             del asm.obj
          } else {
-           Write-Warning "$asm_file_name.asm doesn't exists"
+           Write-Warning "$asm_file_name.nasm doesn't exists"
          }
 }
 
@@ -41,7 +41,7 @@ if ($Clear) {
 }
 
 
-$allowed_ext = @(".asm", ".c")
+$allowed_ext = @(".nasm", ".c")
 foreach ($file in Get-ChildItem) {
     $st = 1
     foreach ($ext in $allowed_ext) {
@@ -62,7 +62,7 @@ foreach ($file in Get-ChildItem) {
     if ($ext -eq ".c") {
         build_c $file
     }
-    elseif ($ext -eq ".asm") {
+    elseif ($ext -eq ".nasm") {
         build_asm $file
     }
 }

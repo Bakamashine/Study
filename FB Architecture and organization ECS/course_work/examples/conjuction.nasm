@@ -1,4 +1,4 @@
-; conjuction.asm
+; conjuction.nasm
         default rel
 
         extern printf

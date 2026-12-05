@@ -1,4 +1,4 @@
-; implication.asm
+; implication.nasm
         default rel
 
         extern printf

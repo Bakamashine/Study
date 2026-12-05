@@ -1,4 +1,4 @@
-; reverse.asm
+; reverse.nasm
         default rel
         extern printf
         extern ExitProcess

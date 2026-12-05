@@ -1,4 +1,4 @@
-; disjunction.asm
+; disjunction.nasm
         default rel
 
         extern printf

@@ -1,4 +1,4 @@
-; equality.asm
+; equality.nasm
         default rel
         extern ExitProcess
         extern printf
