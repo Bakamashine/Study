@@ -9,6 +9,10 @@
 % истинности и карт Карно для простых комбинационных схем (сумматор,
 % дешифратор).
 
+% TODO list:
+% 1. Обзорная работа с примерами построения таблиц [x]
+% 2. Пояснения основных принципов [x]
+% 3. Карты Карно для комб. схем (сумматор, дешифратор) []
 
 % V - или
 % ^ - и
@@ -48,6 +52,9 @@
 
 % Правила минимизации
 % https://repetitor.1c.ru/informatics/minimizatsiya-logicheskikh-funktsiy/
+
+% Карты Карно
+% https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D1%82%D0%B0_%D0%9A%D0%B0%D1%80%D0%BD%D0%BE
 \usepackage{minted}
 
 \newcommand{\code}[2]{\inputminted[fontsize=\small, frame=leftline]{#1}{#2}}
@@ -378,6 +385,8 @@ $\neg (x \land y) = \neg x \lor  \neg y$
 \textbf{Консенсус} --- это правило упрощения логических выражений, позволяющее убрать из выражения избыточный член.
 
 $(x \land y) \lor (\neg x \land z) \lor (y \land z) = (x \land y) \lor (\neg x \land z)$
+
+\section{Карты Карно}
 
 
 \end{document}
