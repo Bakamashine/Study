@@ -6,13 +6,13 @@
         section .data
 
 str_0:
-        db '0, 0: %d', 10, 0
+        db '0,0: %d', 10, 0
 str_1:
-        db '0, 1: %d', 10, 0
+        db '0,1: %d', 10, 0
 str_2:
-        db '1, 0: %d', 10, 0
+        db '1,0: %d', 10, 0
 str_3:
-        db '1, 1: %d', 10, 0
+        db '1,1: %d', 10, 0
 
 def_impl_str:
         db 'Default implication', 10, 0

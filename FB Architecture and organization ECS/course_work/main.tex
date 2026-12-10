@@ -360,28 +360,28 @@ a \land b\) (\(a < b\)).
 \section{Законы булевой алгебры}
 \subsection{Базовые законы}
 \textbf{Коммутативность} --- в конъюнкции или дизъюнкции от перестановки операндов значение не меняется.
-
-$x \lor y = y \lor x$
-
-$x \land y = y \land x$
+\begin{itemize}
+    \item $x \lor y = y \lor x$
+    \item $x \land y = y \land x$
+\end{itemize}
 
 \textbf{Ассоциативность} --- если операции в выражении одинаковы, то перестановка скобок не способствует изменению результата.
-
-$(x \land y) \land z = x \land (y \land z)$
-
-$(x \lor y) \lor z = x \lor (y \lor z)$
+\begin{itemize}
+    \item $(x \land y) \land z = x \land (y \land z)$
+    \item $(x \lor y) \lor z = x \lor (y \lor z)$
+\end{itemize}
 
 \textbf{Дистрибутивность} --- это свойство согласованности двух бинарных операций, определённых на одном и том же множестве.
-
-$x \land (y \lor z) = (x \land y) \lor (x \land z)$
-
-$(x \lor y) \land z = (x \land z) \lor (y \land z)$
+\begin{itemize}
+    \item $x \land (y \lor z) = (x \land y) \lor (x \land z)$
+    \item $(x \lor y) \land z = (x \land z) \lor (y \land z)$
+\end{itemize}
 
 \textbf{Идемпотентность} --- если операнды одинаковы, то неважно, какой знак операции стоит, результатом будет само значение операнда.
-
-$x \lor x = x$
-
-$x \land x = x$
+\begin{itemize}
+    \item $x \lor x = x$
+    \item $x \land x = x$
+\end{itemize}
 
 
 % \textbf{Нейтрализация} --- Если второй операнд будет либо ноль, либо единицу, то он может "нейтрализовать" значение,
@@ -433,8 +433,8 @@ $x \land x = x$
     \item $(x \land y) \lor (\neg x \land z) \lor (y \land z) = (x \land y) \lor (\neg x \land z)$
 \end{itemize}
 
-\subsection{"Константные" законы}
-\textbf{Свойства констант 0 и 1}
+\subsection{Свойства констант 0 и 1}
+Если используются констатные значения 1 или 0, то в некоторых случая можно сразу определить результат, не взирая на неизвестный операнд
 \begin{itemize}
     \item $X \lor 0 = X$
     \item $X \land 1 = X$
@@ -443,7 +443,19 @@ $x \land x = x$
 \end{itemize}
 
 \newpage
-\section{Карты Карно}
+% Дизъюнктивная нормальная форма
+% https://ru.wikipedia.org/wiki/%D0%94%D0%B8%D0%B7%D1%8A%D1%8E%D0%BD%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B0
 
+% Конъюктивная нормальная форма
+% https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%8A%D1%8E%D0%BD%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B0
+
+\section{Карты Карно}
+Это графический способ представления булевых функций с целью их удобной и наглядной ручной минимизации. Является
+
+\section{Дизъюктивная нормальная форма}
+
+\newpage
+\section{Конъюктивная нормальная форма}
+\newpage
 
 \end{document}
