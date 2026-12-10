@@ -60,5 +60,11 @@ if ($PythonPath) {
     $env:Path = "$pythonDir;$pythonDir\Scripts;$env:Path"
 }
 
+
+Write-Host "Building examples..."
+& ".\examples\make.ps1" -Run
 Write-Host "-------------------------------------------------------------"
-xelatex -interaction=nonstopmode --shell-escape main.tex
+Write-Host "Building latex project..."
+for ($i=0; $i -lt 3;$i++) {
+    xelatex -interaction=nonstopmode --shell-escape main.tex
+}

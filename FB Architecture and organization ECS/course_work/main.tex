@@ -13,6 +13,7 @@
 % 1. Обзорная работа с примерами построения таблиц [x]
 % 2. Пояснения основных принципов [x]
 % 3. Карты Карно для комб. схем (сумматор, дешифратор) []
+% 4. Написать выводы к программам (картинки) []
 
 % V - или
 % ^ - и
@@ -59,7 +60,15 @@
 
 \newcommand{\code}[2]{\inputminted[fontsize=\small, frame=leftline]{#1}{#2}}
 
+\addto\captionsrussian{%
+  \renewcommand{\contentsname}{Оглавление}%
+}
 \begin{document}
+{
+    \hypersetup{linkcolor=black}
+    \tableofcontents
+}
+\newpage
 \section{Введение}
 В рамках текущего курсового проекта была предпринята попытка
 глубокого анализа и всестороннего изучения вопросов, связанных с
@@ -92,7 +101,6 @@ n-арными (имеющими множество операндов). Зап�
 символы: $\lor$, ||, |, OR. Результат будет равен 0, если все значения равны 0.
 
 
-
 \begin{table}[ht]
   \centering
   \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
@@ -114,9 +122,11 @@ n-арными (имеющими множество операндов). Зап�
 \newpage
 Пример на языке С:
 \code{c}{examples/disjunction.c}
+\code{text}{examples/disjunction.c.txt}
 \newpage
 Пример на ASM (NASM Win64):
 \code{nasm}{examples/disjunction.nasm}
+\code{text}{examples/disjunction.nasm.txt}
 
 \newpage
 \subsection{Конъюнкция (AND) (логическое умножение)}
@@ -145,9 +155,11 @@ n-арными (имеющими множество операндов). Зап�
 \newpage
 Пример на языке С:
 \code{c}{examples/conjuction.c}
+\code{text}{examples/conjuction.c.txt}
 \newpage
 Пример на ASM:
 \code{nasm}{examples/conjuction.nasm}
+\code{text}{examples/conjuction.nasm.txt}
 
 % Унарная операция совершается над одним операндом и возвращает значение
 
@@ -172,9 +184,11 @@ n-арными (имеющими множество операндов). Зап�
 \newpage
 Пример на языке С:
 \code{c}{examples/reverse.c}
+\code{text}{examples/reverse.c.txt}
 \newpage
 Пример на ASM:
 \code{nasm}{examples/reverse.nasm}
+\code{text}{examples/reverse.nasm.txt}
 
 \subsection{Эквиваленция}
 Это логическое выражение, которое является
@@ -202,9 +216,11 @@ n-арными (имеющими множество операндов). Зап�
 \newpage
 Пример на языке С:
 \code{c}{examples/equality.c}
+\code{text}{examples/equality.c.txt}
 \newpage
 Пример на ASM:
 \code{nasm}{examples/equality.nasm}
+\code{text}{examples/equality.nasm.txt}
 
 \subsection{Импликация (IMP)} 
 Это функция двух переменных (они же операнды операции или аргументы функции). Принимает два операнда,
@@ -334,13 +350,15 @@ a \land b\) (\(a < b\)).
 \newpage
 Пример на языке С:
 \code{c}{examples/implication.c}
+\code{text}{examples/implication.c.txt}
 \newpage
 Пример на ASM:
 \code{nasm}{examples/implication.nasm}
+\code{text}{examples/implication.nasm.txt}
 
 \newpage
-\section{Правила минимизации}
-
+\section{Законы булевой алгебры}
+\subsection{Базовые законы}
 \textbf{Коммутативность} --- в конъюнкции или дизъюнкции от перестановки операндов значение не меняется.
 
 $x \lor y = y \lor x$
@@ -365,6 +383,7 @@ $x \lor x = x$
 
 $x \land x = x$
 
+
 % \textbf{Нейтрализация} --- Если второй операнд будет либо ноль, либо единицу, то он может "нейтрализовать" значение,
 % 
 % $x \lor 0 = x$
@@ -376,25 +395,54 @@ $x \land x = x$
 % $x \land 0 = 0$
 
 \textbf{Дополнение} --- свойство, при котором один и тот же операнд используется вместе со своим отрицанием. В случае дизъюнкции значение будет 1, в случае конъюнкции будет 0.
-
-$x \lor \neg x = 1$
-
-$x \land \neg x = 0$
-
-\textbf{Законы де Моргана} --- это законы, связывающие пары логических операций при помощи отрицания. Кратко:
 \begin{itemize}
-        \item Отрицание конъюнкции есть дизъюнкция отрицаний
-        \item Отрицание дизъюнкции есть конъюнкция отрицаний
+    \item $x \lor \neg x = 1$
+    \item $x \land \neg x = 0$
 \end{itemize}
 
-$\neg (x \lor y) = \neg x \land \neg y$
+\subsection{Законы преобразования отрицания}
+\textbf{Законы де Моргана} --- это законы, связывающие пары логических операций при помощи отрицания. Кратко:
+\begin{itemize}
+        \item Отрицание конъюнкции есть дизъюнкция отрицаний $\neg (x \land y) = \neg x \lor  \neg y$
+        \item Отрицание дизъюнкции есть конъюнкция отрицаний $\neg (x \lor y) = \neg x \land \neg y$
+\end{itemize}
 
-$\neg (x \land y) = \neg x \lor  \neg y$
+\textbf{Двойное отрицание} --- Двойное отрицание равно первоначальному значению
+\begin{itemize}
+    \item $\neg (\neg A) = A$
+\end{itemize}
 
-\textbf{Консенсус} --- это правило упрощения логических выражений, позволяющее убрать из выражения избыточный член.
+\subsection{Законы минимизации}
 
-$(x \land y) \lor (\neg x \land z) \lor (y \land z) = (x \land y) \lor (\neg x \land z)$
+% TODO
+% https://chat.deepseek.com/a/chat/s/0b7cf261-07d9-409a-9e8b-7ce78ee94fcd
+\textbf{Поглощение} --- позволяет исключить переменную, если она встречается как сама по себе, так и в составе более сложного выражения.
+\begin{itemize}
+    \item $A \lor (A \land B) = A$
+    \item $A \land (A \lor B) = A$
+\end{itemize}
 
+\textbf{Склеивание} --- Две части выражения отличаются только знаком отрицания у одной переменной --- эта переменная исчезает.
+\begin{itemize}
+    \item $(A \land B) \lor (A \land \neg B) = A$
+    \item $(A \lor B) \land (A \lor \neg B) = A$
+\end{itemize}
+%%%%%%%%%%%%%%%%%%
+\textbf{Консенсус} --- Это правило упрощения логических выражений, позволяющее убрать из выражения избыточный член.
+\begin{itemize}
+    \item $(x \land y) \lor (\neg x \land z) \lor (y \land z) = (x \land y) \lor (\neg x \land z)$
+\end{itemize}
+
+\subsection{"Константные" законы}
+\textbf{Свойства констант 0 и 1}
+\begin{itemize}
+    \item $X \lor 0 = X$
+    \item $X \land 1 = X$
+    \item $X \lor 1 = 1$
+    \item $X \land 0 = 0$
+\end{itemize}
+
+\newpage
 \section{Карты Карно}
 
 

@@ -1,0 +1,23 @@
+Default implication
+0, 0: 1
+0, 1: 1
+1, 0: 0
+1, 1: 1
+Reverse implication
+1, 1: 1
+1, 1: 0
+1, 1: 1
+1, 1: 1
+False default implication
+1, 1: 0
+1, 1: 0
+1, 1: 1
+1, 1: 0
+False reverse implication
+1, 1: 0
+1, 1: 1
+1, 1: 0
+1, 1: 0
+----------------------------
+Exit code: 0
+Execution time: 6.6919 ms
