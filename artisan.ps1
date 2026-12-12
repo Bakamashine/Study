@@ -58,7 +58,8 @@ param(
     [string]$Workname,
     [switch]$Debug,
     [Alias('f')]
-    [switch]$Format
+    [switch]$Format,
+    [switch]$GetPathScript
 )
 
 
@@ -107,7 +108,7 @@ Parameters:
                             -LabNumber is omitted.
   -Debug                    Print debug messages.
   -Format                   Format example files (NASM, C, C++, TeX).
-
+  -GetPathScript            Script path
 Examples:
   .\artisan.ps1 -Help
   .\artisan.ps1 -CreateLatexProject -Directory 'D:\Projects\Study' -LabNumber 2
@@ -123,6 +124,11 @@ Examples:
 if ($Help) {
     Show-Help
     return
+}
+
+if ($GetPathScript) {
+    Write-Host $PSScriptRoot
+    return $PSScriptRoot
 }
 
 $programsDir = Join-Path $PSScriptRoot 'Programs'

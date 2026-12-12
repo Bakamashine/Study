@@ -5,6 +5,13 @@ param(
     [string] $PythonPath
 )
 
+$artisan = "../../artisan.ps1"
+
+$base_path = & "$artisan" -GetPathScript
+Write-Host "Base path project: $base_path"
+$magic_app_path = Join-Path $base_path "Programs" "Compiled" "ImageMagick" "magick.exe"
+
+
 if ($ClearAllOutput) {
     if (-not $WithoutPdf) {
         Remove-Item -ErrorAction SilentlyContinue *.log, *.aux, *.out, *.pdf
@@ -32,8 +39,6 @@ function Test-Python {
 $embeddedPython = Join-Path $PSScriptRoot 'python/python.exe'
 
 if (-not $PythonPath) {
-    # Prefer the bundled embedded Python, then a working interpreter from PATH.
-    # The Microsoft Store 'python.exe' alias is not a real interpreter, so test it.
     if (Test-Python $embeddedPython) {
         $PythonPath = $embeddedPython
     }
@@ -63,6 +68,19 @@ if ($PythonPath) {
 
 Write-Host "Building examples..."
 & ".\examples\make.ps1" -Run
+Write-Host "-------------------------------------------------------------"
+Write-Host "Building svg objects..."
+
+$svgFiles = Get-ChildItem "svg" -File -Include *.svg -Recurse
+Write-Host "All svg files: "
+Write-Host $svgFiles
+foreach  ($file in $svgFiles) {
+    # & $magic_app_path -density 300 -background white -alpha remove -alpha off $file.FullName (Join-Path "img" "$file.png")
+    # & $magic_app_path -density 300 -background white -flatten $file.FullName (Join-Path "img" "$file.png")
+    & $magic_app_path -density 300 $file.FullName (Join-Path $PSScriptRoot "img" ($file.BaseName + ".png"))
+}
+# magick -density 300 -background white -alpha remove -alpha off $outSvg $outJpg
+
 Write-Host "-------------------------------------------------------------"
 Write-Host "Building latex project..."
 for ($i=0; $i -lt 3;$i++) {
