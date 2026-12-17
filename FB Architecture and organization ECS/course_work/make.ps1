@@ -73,10 +73,10 @@ Write-Host "Building svg objects..."
 
 $svgFiles = Get-ChildItem "svg" -File -Include *.svg -Recurse
 Write-Host "All svg files: "
-Write-Host $svgFiles
+foreach ($file in $svgFiles) {
+    Write-Host "File: $file"
+}
 foreach  ($file in $svgFiles) {
-    # & $magic_app_path -density 300 -background white -alpha remove -alpha off $file.FullName (Join-Path "img" "$file.png")
-    # & $magic_app_path -density 300 -background white -flatten $file.FullName (Join-Path "img" "$file.png")
     & $magic_app_path -density 300 $file.FullName (Join-Path $PSScriptRoot "img" ($file.BaseName + ".png"))
 }
 # magick -density 300 -background white -alpha remove -alpha off $outSvg $outJpg
