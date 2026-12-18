@@ -77,7 +77,7 @@ foreach ($file in $svgFiles) {
     Write-Host "File: $file"
 }
 foreach  ($file in $svgFiles) {
-    & $magic_app_path -density 300 $file.FullName (Join-Path $PSScriptRoot "img" ($file.BaseName + ".png"))
+    & $magic_app_path -density 300 $file.FullName (Join-Path $PSScriptRoot "svg_img" ($file.BaseName + ".png"))
 }
 # magick -density 300 -background white -alpha remove -alpha off $outSvg $outJpg
 
