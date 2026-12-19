@@ -5,4 +5,6 @@
 *.toc
 *.txt
 *~*
-svg_img
+svg_img/*
+*.bka
+*.bak
