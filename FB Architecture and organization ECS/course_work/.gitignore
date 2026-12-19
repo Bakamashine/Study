@@ -2,9 +2,10 @@
 *.obj
 *.data
 *.message
-*.toc
 *.txt
 *~*
 svg_img/*
 *.bka
+*.bkp
 *.bak
+*_minted

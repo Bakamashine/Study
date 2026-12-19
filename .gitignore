@@ -4,4 +4,4 @@
 *.pdf
 *.swp
 *.out
-*_minted
+*.toc
