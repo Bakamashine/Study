@@ -584,8 +584,68 @@ $(x_1 \lor \neg (x_2)) \land (x_2 \lor x_3 \lor x_4) \land (\neg (x_3)) \land (\
 % C (carry) - перенос
 Это комбиницаионная схема, которая складывает двоичные числа. 
 \subsubsection{Полусумматор}
+Представляют собой схему одного XOR и одного AND. Он скалыдывает два бита и выдаёт сумму (S (XOR)) и перенос (Carry (AND))
+\begin{itemize}
+    \item $C = A \land B$
+    \item $S = A \lor B$
+\end{itemize}
+\begin{table}[ht]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \multicolumn{4}{|c|}{\textbf{Полусумматор}} \\
+    \hline
+    a & b & S (sum) & C (carry) \\
+    \hline
+    0 & 0 & 0 & 0 \\
+    \hline
+    0 & 1 & 1 & 0 \\
+    \hline
+    1 & 0 & 1 & 0 \\
+    \hline
+    1 & 1 & 0 & 1 \\
+    \hline
+  \end{tabularx}
+\end{table}
 
 \subsubsection{Полный сумматор}
+В отличие от полусумматора, полный (full adder) складывает уже 3 бита: два слагаемых и входной перенос $C_{in}$ из младшего разряда. На выходе получается сумма S и исходящий перенос $C_{out}$.
+\begin{itemize}
+    \item $S = A \oplus B \oplus C_{in}$
+    \item $C_{out} = (A \land B) \lor (C_{in} \land (A \lor B))$
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \multicolumn{5}{|c|}{\textbf{Полный сумматор}} \\
+    \hline
+    a & b & $C_{in}$ & S & $C_{out}$ \\
+    \hline
+    0 & 0 & 0 & 0 & 0 \\
+    \hline
+    0 & 0 & 1 & 1 & 0 \\
+    \hline
+    0 & 1 & 0 & 1 & 0 \\
+    \hline
+    0 & 1 & 1 & 0 & 1 \\
+    \hline
+    1 & 0 & 0 & 1 & 0 \\
+    \hline
+    1 & 0 & 1 & 0 & 1 \\
+    \hline
+    1 & 1 & 0 & 0 & 1 \\
+    \hline
+    1 & 1 & 1 & 1 & 1 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\newpage
+Пример кода на С:
+\code{c}{examples/adder.c}
+\code{c}{examples/adder.c.txt}
 
 \section{Заключение}
 В ходе выполнения курсовой работы были рассмотрены основные логические операции булевой алгебры, их таблицы истинности и примеры реализации на языке C и ассемблере NASM.
