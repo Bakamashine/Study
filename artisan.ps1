@@ -170,7 +170,8 @@ if ($AllBuildLatexProject) {
         try {
             make
             if ($LASTEXITCODE -ne 0) {
-                throw "Makefile returned $LASTEXITCODE with error"
+                # throw "Makefile returned $LASTEXITCODE with error"
+                & "./make.ps1"
             }
         } finally {
             Pop-Location
@@ -183,7 +184,8 @@ if ($AllBuildLatexProject) {
         checkIsNotExists $mainPdf
         checkIsNotExists $titlePdf
         Write-DebugMsg "merging '$mainPdf' and '$titlePdf'"
-        & $pdfMergerExe "$mainPdf" "$titlePdf"
+        # & $pdfMergerExe "$mainPdf" "$titlePdf"
+        & $pdfMergerExe "$titlePdf" "$mainPdf"
         if ($LASTEXITCODE -ne 0) {
             throw "PDF Merger failed. Exit code: $LASTEXITCODE"
         }
