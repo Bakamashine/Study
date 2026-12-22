@@ -140,8 +140,8 @@ n-арными (имеющими n операндов), а отрицание я
 символы: $\land$, \&\&, AND. Результат будет равен 0, если хотя бы
 одно значение ложно.
 
-\image{svg_img/conjunction_1.png}{Схема конъюнкции}{pic:Conjuction_1}
-\image{img/conjunction_2.png}{Логический вентиль конъюнкции}{pic:Conjuction_2}
+\image{svg_img/conjunction_1.png}{Схема конъюнкции}{pic:Conjunction_1}
+\image{img/conjunction_2.png}{Логический вентиль конъюнкции}{pic:Conjunction_2}
 \begin{table}[ht]
   \centering
   \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
@@ -162,12 +162,12 @@ n-арными (имеющими n операндов), а отрицание я
 \end{table}
 \newpage
 Пример на языке С:
-\code{c}{examples/conjuction.c}
-\code{text}{examples/conjuction.c.txt}
+\code{c}{examples/conjunction.c}
+\code{text}{examples/conjunction.c.txt}
 \newpage
 Пример на ASM:
-\code{nasm}{examples/conjuction.nasm}
-\code{text}{examples/conjuction.nasm.txt}
+\code{nasm}{examples/conjunction.nasm}
+\code{text}{examples/conjunction.nasm.txt}
 
 % Унарная операция совершается над одним операндом и возвращает значение
 
@@ -424,27 +424,6 @@ n-арными (имеющими n операндов), а отрицание я
     \item $\neg (\neg (A)) = A$
 \end{itemize}
 
-\subsection{Законы минимизации}
-
-% TODO
-% https://chat.deepseek.com/a/chat/s/0b7cf261-07d9-409a-9e8b-7ce78ee94fcd
-\lawhead{absorb}{Поглощение} --- позволяет исключить переменную, если она встречается как сама по себе, так и в составе более сложного выражения.
-\begin{itemize}
-    \item $A \lor (A \land B) = A$
-    \item $A \land (A \lor B) = A$
-\end{itemize}
-
-\lawhead{glue}{Склеивание} --- две части выражения отличаются только знаком отрицания у одной переменной --- эта переменная исчезает.
-\begin{itemize}
-    \item $(A \land B) \lor (A \land \neg (B)) = A$
-    \item $(A \lor B) \land (A \lor \neg (B)) = A$
-\end{itemize}
-%%%%%%%%%%%%%%%%%%
-\lawhead{consensus}{Консенсус (Правило Блейка)} --- это правило упрощения логических выражений, позволяющее убрать из выражения избыточный член.
-\begin{itemize}
-    \item $(x \land y) \lor (\neg (x) \land z) \lor (y \land z) = (x \land y) \lor (\neg (x) \land z)$
-\end{itemize}
-
 \subsection{Свойства констант 0 и 1}\lawanchor{const}
 Если используются константные значения 1 или 0, то в некоторых случаях можно сразу определить результат, независимо от неизвестного операнда.
 \begin{itemize}
@@ -488,17 +467,17 @@ n-арными (имеющими n операндов), а отрицание я
 
 \item $\neg (x \land (y \land \neg (z) \lor x \land \neg (z)))$
     \begin{enumerate}
-        \item Отбросим пока что общее отрицание (можно, т.к всё выражение под ним): \par
+        \item Отбросим пока что общее отрицание (можно, т.\,к. всё выражение под ним): \par
             $x \land (y \land \neg (z) \lor x \land \neg (z))$
         \item Выносим $\neg (z)$ за скобки благодаря \lawlink{distrib}{закону дистрибутивности} \par
             $(x \land \neg (z)) \land (y \lor x)$
         \item И благодаря тому же \lawlink{distrib}{закону}, мы можем сократить скобки \par
             $x \land y \land \neg (z) \lor x \land \neg (z) \land x$
-        \item Следующим шагом будет удаление лишнего элемента с помощью закона \lawlink{idemp}{Идемпотентности} \par 
+        \item Следующим шагом будет удаление лишнего элемента с помощью закона \lawlink{idemp}{идемпотентности} \par 
             $x \land y \land \neg (z) \lor x \land \neg (z)$
         \item Далее мы можем сократить с помощью \lawlink{absorb}{закона поглощения} \par
             $\neg (\neg (z) \land x)$
-        \item Благодаря \lawlink{demorgan}{закону Де Моргана}, мы получаем итоговый результат \par
+        \item Благодаря \lawlink{demorgan}{закону де Моргана}, мы получаем итоговый результат \par
             $z \lor \neg (x)$
     \end{enumerate}
 \end{enumerate}
@@ -507,7 +486,7 @@ n-арными (имеющими n операндов), а отрицание я
 Это нормальная форма, в которой булева формула имеет вид конъюнкции дизъюнкций литералов.
 
 \textbf{Определение}: Выражение, представляющее собой конечную конъюнкцию элементарных дизъюнкций над X, в которую каждая из элементарных дизъюнкций входит не более одного раза, называется конъюнктивной нормальной формой (КНФ) над алфавитом переменных X.
-КНФ (как и ДНФ) так же имеет понятия длины и ранга.
+КНФ (как и ДНФ) также имеет понятия длины и ранга.
 
 Примеры нахождения КНФ:
 
@@ -517,11 +496,11 @@ n-арными (имеющими n операндов), а отрицание я
     \begin{enumerate}
         \item Сначала уберём импликации ($A \rightarrow B = \neg (A) \lor B$) \par
             $(\neg (X) \lor Y) \land (\neg (\neg (\neg (Y)) \lor Z) \lor \neg (X))$
-        \item Уберём лишние отрицания с помощью закона \lawlink{dneg}{Двойного отрицания} \par
+        \item Уберём лишние отрицания с помощью закона \lawlink{dneg}{двойного отрицания} \par
             $(\neg (X) \lor Y) \land (\neg (Y \lor Z) \lor \neg (X))$
-        \item Применяем \lawlink{demorgan}{закон Де Моргана} к $\neg (Y \lor Z)$ \par
+        \item Применяем \lawlink{demorgan}{закон де Моргана} к $\neg (Y \lor Z)$ \par
             $(\neg (X) \lor Y) \land ((\neg (Y) \land \neg (Z)) \lor \neg (X))$
-        \item Раскрываем $((\neg (Y) \land \neg (Z)) \lor \neg (X))$ по \lawlink{distrib}{Закону Дистрибутивности} \par
+        \item Раскрываем $((\neg (Y) \land \neg (Z)) \lor \neg (X))$ по \lawlink{distrib}{закону дистрибутивности} \par
             $(\neg (X) \lor Y) \land ((\neg (Y) \lor \neg (X)) \land (\neg (Z) \lor \neg (X)))$
         \item Убираем оставшиеся скобки \par
             $(\neg (X) \lor Y) \land (\neg (Y) \lor \neg (X)) \land (\neg (Z) \lor \neg (X))$
@@ -532,21 +511,21 @@ n-арными (имеющими n операндов), а отрицание я
     \end{enumerate}
 \item $\neg ((x \land \neg (y)) \lor (\neg (x) \land z))$
     \begin{enumerate}
-        \item Используем \lawlink{demorgan}{закон Де Моргана} \par
+        \item Используем \lawlink{demorgan}{закон де Моргана} \par
             $\neg (x \land \neg (y)) \land \neg (\neg (x) \land z)$
-        \item Применяем \lawlink{demorgan}{закон Де Моргана} к каждой скобке \par
+        \item Применяем \lawlink{demorgan}{закон де Моргана} к каждой скобке \par
             $(\neg (x) \lor \neg (\neg (y))) \land (\neg (\neg (x)) \lor \neg (z))$
-        \item Убираем двойные отрицания по закону \lawlink{dneg}{Двойного отрицания} \par
+        \item Убираем двойные отрицания по закону \lawlink{dneg}{двойного отрицания} \par
             $(\neg (x) \lor y) \land (x \lor \neg (z))$
         \item Это уже КНФ (конъюнкция дизъюнкций), поэтому для КНФ на этом можно остановиться.
-        \item Если нужна ДНФ, раскрываем скобки по \lawlink{distrib}{Закону Дистрибутивности} \par
+        \item Если нужна ДНФ, раскрываем скобки по \lawlink{distrib}{закону дистрибутивности} \par
             $(\neg (x) \land x) \lor (\neg (x) \land \neg (z)) \lor (y \land x) \lor (y \land \neg (z))$
         \item Убираем $\neg (x) \land x$ (это ложь), а терм $y \land \neg (z)$ избыточен (закон консенсуса) \par
             $(\neg (x) \land \neg (z)) \lor (x \land y)$
     \end{enumerate}
 \end{enumerate}
 
-\subsection{СДНФ И СКНФ}
+\subsection{СДНФ и СКНФ}
 Непустую СКНФ нельзя построить для тождественно истинной функции, а непустую СДНФ --- для тождественно ложной.
 
 \subsubsection{СКНФ} - Совершенная конъюнктивная нормальная форма. Представляет собой КНФ, которая удовлетворяет следующим условиям:
@@ -564,33 +543,56 @@ n-арными (имеющими n операндов), а отрицание я
 \end{itemize}
 
 \newpage
-\section{Карты Карно}
+\section{Минимизация булевых функций}
+\subsection{Законы минимизации}
+
+% TODO
+% https://chat.deepseek.com/a/chat/s/0b7cf261-07d9-409a-9e8b-7ce78ee94fcd
+\lawhead{absorb}{Поглощение} --- позволяет исключить переменную, если она встречается как сама по себе, так и в составе более сложного выражения.
+\begin{itemize}
+    \item $A \lor (A \land B) = A$
+    \item $A \land (A \lor B) = A$
+\end{itemize}
+
+\lawhead{glue}{Склеивание} --- две части выражения отличаются только знаком отрицания у одной переменной --- эта переменная исчезает.
+\begin{itemize}
+    \item $(A \land B) \lor (A \land \neg (B)) = A$
+    \item $(A \lor B) \land (A \lor \neg (B)) = A$
+\end{itemize}
+%%%%%%%%%%%%%%%%%%
+\lawhead{consensus}{Консенсус (Правило Блейка)} --- это правило упрощения логических выражений, позволяющее убрать из выражения избыточный член.
+\begin{itemize}
+    \item $(x \land y) \lor (\neg (x) \land z) \lor (y \land z) = (x \land y) \lor (\neg (x) \land z)$
+\end{itemize}
+
+\subsection{Карты Карно}
 Карта Карно - это графический способ представления булевых функций, предназначенный для удобной и наглядной ручной минимизации. Она была предложена Морисом Карно в 1953 году как усовершенствование диаграмм Вейча (1952 год) и изначально использовалась для упрощения цифровых электронных схем: чем проще формула, тем меньше логических элементов нужно для её реализации.
 
 Карта представляет собой таблицу, в которой каждая клетка соответствует одному набору значений переменных (одной строке таблицы истинности). Строки и столбцы подписываются двухразрядными (для четырёх и более переменных) значениями, расположенными по коду Грея: 00, 01, 11, 10.
 
-\subsection{Нахождение ДНФ}
+\subsubsection{Нахождение ДНФ}
 \image{img/disjunction_karno.png}{Нахождение ДНФ с помощью карты Карно}{pic:Disjunction_karno}
 
 Итоговым значением будет: \par
 $(\neg (x_1) \land x_2 \land \neg (x_4)) \lor (x_1 \land \neg (x_2)) \lor (x_1 \land x_4) \lor (\neg (x_2) \land x_3) \lor (x_3 \land \neg (x_4))$
 
-\subsection{Нахождение КНФ}
-\image{img/conjunction_karno.png}{Нахождение КНФ с помощью карты Карно}{pic:Conjuction_karno}
+\subsubsection{Нахождение КНФ}
+\image{img/conjunction_karno.png}{Нахождение КНФ с помощью карты Карно}{pic:Conjunction_karno}
 
 Итоговым значением будет: \par
 $(x_1 \lor \neg (x_2)) \land (x_2 \lor x_3 \lor x_4) \land (\neg (x_3)) \land (\neg (x_2) \lor \neg (x_4))$
 
 \newpage
+\section{Комбинационные схемы}
 \subsection{Сумматор}
 % S (sum) - сумма
 % C (carry) - перенос
-Это комбиницаионная схема, которая складывает двоичные числа. 
+Это комбинационная схема, которая складывает двоичные числа. 
 \subsubsection{Полусумматор}
-Представляют собой схему одного XOR и одного AND. Он скалыдывает два бита и выдаёт сумму (S (XOR)) и перенос (Carry (AND))
+Представляет собой схему одного XOR и одного AND. Он складывает два бита и выдаёт сумму (S (XOR)) и перенос (Carry (AND))
 \begin{itemize}
     \item $C = A \land B$
-    \item $S = A \lor B$
+    \item $S = A \oplus B$
 \end{itemize}
 \begin{table}[ht]
   \centering
@@ -645,26 +647,88 @@ $(x_1 \lor \neg (x_2)) \land (x_2 \lor x_3 \lor x_4) \land (\neg (x_3)) \land (\
   \end{tabularx}
 \end{table}
 
+\paragraph{Карты Карно полусумматора}
+\begin{center}
+$S$: \begin{tabular}{|c|c|c|}
+\hline $a \backslash b$ & 0 & 1 \\
+\hline 0 & 0 & 1 \\
+\hline 1 & 1 & 0 \\
+\hline
+\end{tabular}\qquad
+$C$: \begin{tabular}{|c|c|c|}
+\hline $a \backslash b$ & 0 & 1 \\
+\hline 0 & 0 & 0 \\
+\hline 1 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+Единицы $S$ не имеют соседних, поэтому $S = a \oplus b$; $C = a \land b$.
+
+\paragraph{Карты Карно полного сумматора}
+\begin{center}
+$S$: \begin{tabular}{|c|c|c|c|c|}
+\hline $a \backslash b C_{in}$ & 00 & 01 & 11 & 10 \\
+\hline 0 & 0 & 1 & 0 & 1 \\
+\hline 1 & 1 & 0 & 1 & 0 \\
+\hline
+\end{tabular}
+
+\medskip
+$C_{out}$: \begin{tabular}{|c|c|c|c|c|}
+\hline $a \backslash b C_{in}$ & 00 & 01 & 11 & 10 \\
+\hline 0 & 0 & 0 & 1 & 0 \\
+\hline 1 & 0 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+Карта $S$ имеет шахматный вид и не склеивается: $S = a \oplus b \oplus C_{in}$.
+Для переноса три пары соседних единиц дают
+$C_{out} = (a \land b) \lor (a \land C_{in}) \lor (b \land C_{in})$.
+
 \newpage
 Пример кода на С:
 \code{c}{examples/adder.c}
-\code{c}{examples/adder.c.txt}
+\code{text}{examples/adder.c.txt}
 
 % https://radioskot.com/publ/teoria/deshifratory-i-shifratory
 \subsection{Дешифратор}
-Дешифратор - является комбинационным устройством, которое преобразует бинарный код на входе в сигнал активации из множества выходов. (Зависит от активного логического)
+Дешифратор является комбинационным устройством, которое преобразует бинарный код на входе в сигнал активации из множества выходов. (Зависит от активного логического уровня)
 
 \image{img/decipher.png}{Дешифратор на логической схеме}{pic:Decipher}
-\image{img/_decipher.png}{Внутреннее устройство дешифратора}{pic:InnerDecipher}
+\image{img/_decipher.png}{Внутреннее устройство дешифратора (2 в 4)}{pic:InnerDecipher}
+\subsubsection{Дешифратор 2 в 4}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline $A_1$ & $A_0$ & $Y_0$ & $Y_1$ & $Y_2$ & $Y_3$ \\
+\hline 0 & 0 & 1 & 0 & 0 & 0 \\
+\hline 0 & 1 & 0 & 1 & 0 & 0 \\
+\hline 1 & 0 & 0 & 0 & 1 & 0 \\
+\hline 1 & 1 & 0 & 0 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+Совмещённая карта Карно (в клетке указан активный выход):
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline $A_1 \backslash A_0$ & 0 & 1 \\
+\hline 0 & $Y_0$ & $Y_1$ \\
+\hline 1 & $Y_2$ & $Y_3$ \\
+\hline
+\end{tabular}
+\end{center}
+У каждого выхода только одна единица, поэтому склеивать нечего:
+$Y_0 = \neg A_1 \land \neg A_0$, $Y_1 = \neg A_1 \land A_0$,
+$Y_2 = A_1 \land \neg A_0$, $Y_3 = A_1 \land A_0$.
+
 \subsection{Шифратор}
 Шифратор является полной противоположностью дешифратора. Он на входе получает сигналы и на выходе отдает бинарный код.
 \image{img/cipher.png}{Шифратор на логической схеме}{pic:Cipher}
 
-
+\newpage
 \section{Заключение}
 В ходе выполнения курсовой работы были рассмотрены основные логические операции булевой алгебры, их таблицы истинности и примеры реализации на языке C и ассемблере NASM.
 
-Были изучены законы булевой алгебры, с помощью которых можно преобразовывать и упрощать логические выражения. Также были рассмотрены дизъюнктивная и конъюнктивная нормальные формы и способ минимизации логических функций с помощью карт Карно.
+Были изучены законы булевой алгебры, с помощью которых можно преобразовывать и упрощать логические выражения. Также были рассмотрены дизъюнктивная и конъюнктивная нормальные формы и способ минимизации логических функций с помощью карт Карно. Рассмотрены комбинационные схемы: сумматоры, дешифратор и шифратор.
 
 Таким образом, булева алгебра является одной из основ вычислительной техники. Её применение позволяет описывать работу логических элементов и упрощать выражения, используемые при построении цифровых схем.
 
