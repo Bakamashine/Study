@@ -1,15 +1,16 @@
 // conjuction.c
 #include <stdio.h>
 
-int main(void) {
+int
+main ( void ) {
   // Boolean logic
-  printf("0&&0: %d\n", 0 && 0);
-  printf("0&&1: %d\n", 0 && 1);
-  printf("1&&0: %d\n", 1 && 0);
-  printf("1&&1: %d\n", 1 && 1);
+  printf( "0&&0: %d\n", 0 && 0 );
+  printf( "0&&1: %d\n", 0 && 1 );
+  printf( "1&&0: %d\n", 1 && 0 );
+  printf( "1&&1: %d\n", 1 && 1 );
 	
   // Boolean math
-  printf("0&0: %d\n", (int)(0x00 & 0x00));
+  printf( "0&0: %d\n", (int)( 0x00 & 0x00 ) );
 
   /**
      0xC = 12
@@ -21,7 +22,7 @@ int main(void) {
      000000  -> 0
 
   */
-  printf("0xC&0x22: %d\n", (int)(0xC & 0x22));
+  printf( "0xC&0x22: %d\n", (int)(0xC & 0x22) );
 
   /**
      0x9C = 156
@@ -32,5 +33,5 @@ int main(void) {
     ---------
     000010100 -> 20
   */
-  printf("0x9C&0x116: %d\n", (int)(0x9C & 0x116));
+  printf( "0x9C&0x116: %d\n", (int)(0x9C & 0x116) );
 }
