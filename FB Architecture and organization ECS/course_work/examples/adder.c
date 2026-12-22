@@ -66,6 +66,6 @@ main ( void ) {
     
     printf( "Full adder addiction example:\n" );
     printf( "101 + 001 result: " );
-    for (int j = res_c - 1; j >= 0; j--) printf( "%d", result[j] );
+    for ( int j = res_c - 1; j >= 0; j-- ) printf( "%d", result[j] );
     return 0;
 }
