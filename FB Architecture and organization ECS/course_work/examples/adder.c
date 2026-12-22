@@ -32,9 +32,9 @@ main ( void ) {
     
     for ( u8 i = 0; i<2;i++ ) 
         for ( u8 j = 0; j<2; j++ ) {
-                u8 *arr = semi_adder( i, j );
+                u8 *arr = semi_adder ( i, j );
                 printf( "%d %d | %d %d\n", i, j, arr[0], arr[1] );
-                free( arr );
+                free ( arr );
             }
 
     /* Full adder */

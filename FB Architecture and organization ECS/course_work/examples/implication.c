@@ -1,7 +1,8 @@
 // implication.c
 #include <stdio.h>
 
-int main() {
+int 
+main ( void ) {
   // Default implication
   printf( "Default implication:\n" );
   printf( "0,0: %d\n", !0 || 0 );

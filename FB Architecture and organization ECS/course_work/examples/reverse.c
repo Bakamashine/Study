@@ -1,7 +1,8 @@
 // reverse.c
 #include <stdio.h>
 
-int main() {
+int 
+main ( void ) {
   // Boolean logic
   printf( "~1: %d\n", !(1) );
   printf( "~2: %d\n", !(0) );
